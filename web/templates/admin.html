@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.Title}} | SUKA MOTO</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container" style="max-width:720px;">
+      <div class="content-wrap">
+        <div class="navbar">
+          <a href="/" class="brand-group">
+            <span class="brand-main">SUKA MOTO</span>
+            <span class="brand-sub">Admin</span>
+          </a>
+        </div>
+        <div class="auth-card">
+          <h2>Panel Administrator</h2>
+          <p class="auth-alt">Halo, {{.User.FullName}}</p>
+          <div class="order-list" style="margin:14px 0;">
+            <div class="order-item"><strong>Pelanggan</strong><span class="tmpl-price">{{index .Stats "customers"}}</span></div>
+            <div class="order-item"><strong>Total Pesanan</strong><span class="tmpl-price">{{index .Stats "orders"}}</span></div>
+            <div class="order-item"><strong>Menunggu Verifikasi</strong><span class="tmpl-price">{{index .Stats "pending_payments"}}</span></div>
+            <div class="order-item"><strong>Pesanan Lunas</strong><span class="tmpl-price">{{index .Stats "paid_orders"}}</span></div>
+            <div class="order-item"><strong>Undangan Aktif</strong><span class="tmpl-price">{{index .Stats "active_invites"}}</span></div>
+          </div>
+
+          <h3 style="margin:20px 0 10px;color:#fbbf24;font-size:15px;">Pembayaran Menunggu</h3>
+          {{ if .Pays }}
+          {{ range .Pays }}
+          <div class="order-item" style="margin-bottom:14px;">
+            <strong>{{ .OrderCode }}</strong>
+            <span class="tmpl-dur">{{ .Customer }} · {{ .Sender }}</span>
+            <span class="tmpl-price">{{ .AmountLabel }}</span>
+            <span class="tmpl-dur">{{ .Method }} · {{ .Date }}</span>
+            <a class="preview-btn" href="{{ .ProofURL }}" target="_blank" rel="noopener">Lihat Bukti</a>
+            <form method="POST" action="/admin/verify-payment" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+              <input type="hidden" name="payment_id" value="{{ .ID }}" />
+              <input type="text" name="admin_note" placeholder="Catatan (opsional)" />
+              <div style="display:flex;gap:8px;">
+                <button type="submit" name="action" value="approve" class="auth-btn">Setujui</button>
+                <button type="submit" name="action" value="reject" class="auth-btn" style="background:#3f3f46;">Tolak</button>
+              </div>
+            </form>
+          </div>
+          {{ end }}
+          {{ else }}
+          <p class="auth-alt">Tidak ada pembayaran menunggu verifikasi.</p>
+          {{ end }}
+
+          <h3 style="margin:20px 0 10px;color:#fbbf24;font-size:15px;">Pesanan Terbaru</h3>
+          {{ range .Orders }}
+          <div class="order-item">
+            <strong>{{ .Code }}</strong>
+            <span class="tmpl-dur">{{ .Customer }} · {{ .Email }}</span>
+            <span class="tmpl-dur">{{ .Template }} · {{ .Package }}</span>
+            <span class="tmpl-price">{{ .AmountLabel }}</span>
+            <span class="tmpl-dur">{{ .StatusLabel }} · {{ .CreatedLabel }}</span>
+          </div>
+          {{ end }}
+
+          <form method="POST" action="/logout" style="margin-top:20px;"><button type="submit" class="auth-btn">Keluar</button></form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

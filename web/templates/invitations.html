@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.Title}} | SUKA MOTO</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="content-wrap">
+        <div class="navbar">
+          <a href="/" class="brand-group">
+            <span class="brand-main">SUKA MOTO</span>
+            <span class="brand-sub">Invitation</span>
+          </a>
+        </div>
+        <a href="/dashboard" class="back-link">← Dashboard</a>
+        <div class="auth-card">
+          <h2>Undangan Saya</h2>
+          {{ if .Invitations }}
+          <div class="order-list">
+            {{ range .Invitations }}
+            <div class="order-item">
+              <strong>{{ .Couple }}</strong>
+              <span class="tmpl-dur">{{ .TemplateName }} · {{ .StatusLabel }}</span>
+              <span class="tmpl-dur">/undangan/{{ .Slug }}</span>
+              {{ if .CanEdit }}
+              <a class="preview-btn" href="/invitation/edit?id={{ .ID }}">Edit</a>
+              {{ end }}
+              {{ if eq .Status "active" }}
+              <a class="preview-btn" href="{{ .PublicURL }}" target="_blank">Buka Undangan</a>
+              {{ end }}
+            </div>
+            {{ end }}
+          </div>
+          {{ else }}
+          <p class="auth-alt">Belum ada undangan. Selesaikan pembayaran agar undangan draft dibuat otomatis.</p>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

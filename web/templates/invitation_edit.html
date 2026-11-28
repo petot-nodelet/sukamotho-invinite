@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.Title}} | SUKA MOTO</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container" style="max-width:560px;">
+      <div class="content-wrap">
+        <div class="navbar">
+          <a href="/" class="brand-group">
+            <span class="brand-main">SUKA MOTO</span>
+            <span class="brand-sub">Invitation</span>
+          </a>
+        </div>
+        <a href="/invitations" class="back-link">← Undangan Saya</a>
+        <div class="auth-card">
+          <h2>Edit Undangan</h2>
+          <p class="auth-alt">{{.Invitation.TemplateName}} · status: {{.Invitation.Status}}</p>
+          <p class="auth-alt">Slug: /undangan/{{.Invitation.Slug}}</p>
+          <form method="POST" action="/invitation/save">
+            <input type="hidden" name="invitation_id" value="{{.Invitation.ID}}" />
+            <h3 style="color:#fbbf24;font-size:14px;margin:14px 0 8px;">Informasi Pasangan</h3>
+            <label>Nama mempelai pria<input type="text" name="groom_name" value="{{index .Basic "groom_name"}}" required /></label>
+            <label>Nama mempelai wanita<input type="text" name="bride_name" value="{{index .Basic "bride_name"}}" required /></label>
+            <label>Orang tua pria<input type="text" name="groom_parents" value="{{index .Basic "groom_parents"}}" /></label>
+            <label>Orang tua wanita<input type="text" name="bride_parents" value="{{index .Basic "bride_parents"}}" /></label>
+            <label>Ucapan pembuka<textarea name="opening_message" rows="3">{{index .Basic "opening_message"}}</textarea></label>
+            <label>Cerita pasangan<textarea name="story" rows="3">{{index .Basic "story"}}</textarea></label>
+
+            <h3 style="color:#fbbf24;font-size:14px;margin:14px 0 8px;">Acara 1</h3>
+            <label>Nama acara<input type="text" name="event1_name" placeholder="Akad Nikah" value="{{if .Events}}{{(index .Events 0).EventName}}{{end}}" /></label>
+            <label>Tanggal<input type="date" name="event1_date" value="{{if .Events}}{{(index .Events 0).EventDate}}{{end}}" /></label>
+            <label>Mulai<input type="time" name="event1_start" value="{{if .Events}}{{(index .Events 0).StartTime}}{{end}}" /></label>
+            <label>Selesai<input type="time" name="event1_end" value="{{if .Events}}{{(index .Events 0).EndTime}}{{end}}" /></label>
+            <label>Tempat<input type="text" name="event1_venue" value="{{if .Events}}{{(index .Events 0).VenueName}}{{end}}" /></label>
+            <label>Alamat<textarea name="event1_address" rows="2">{{if .Events}}{{(index .Events 0).Address}}{{end}}</textarea></label>
+            <label>Link Maps<input type="url" name="event1_maps" value="{{if .Events}}{{(index .Events 0).MapsURL}}{{end}}" /></label>
+
+            <h3 style="color:#fbbf24;font-size:14px;margin:14px 0 8px;">Acara 2 (opsional)</h3>
+            <label>Nama acara<input type="text" name="event2_name" placeholder="Resepsi" /></label>
+            <label>Tanggal<input type="date" name="event2_date" /></label>
+            <label>Mulai<input type="time" name="event2_start" /></label>
+            <label>Selesai<input type="time" name="event2_end" /></label>
+            <label>Tempat<input type="text" name="event2_venue" /></label>
+            <label>Alamat<textarea name="event2_address" rows="2"></textarea></label>
+            <label>Link Maps<input type="url" name="event2_maps" /></label>
+
+            <button type="submit" class="auth-btn">Simpan Draft</button>
+            {{ if eq .Invitation.Status "draft" }}
+            <button type="submit" name="publish" value="1" class="auth-btn" style="margin-top:8px;background:#34d399;color:#09090b;">Publikasikan</button>
+            {{ end }}
+          </form>
+
+          <form method="POST" action="/invitation/gallery" enctype="multipart/form-data" style="margin-top:18px;">
+            <input type="hidden" name="invitation_id" value="{{.Invitation.ID}}" />
+            <h3 style="color:#fbbf24;font-size:14px;margin:8px 0;">Galeri (maks. 10)</h3>
+            <label>Foto<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required /></label>
+            <button type="submit" class="auth-btn">Unggah Foto</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

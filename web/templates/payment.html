@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.Title}} | SUKA MOTO</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="content-wrap">
+        <div class="navbar">
+          <a href="/" class="brand-group">
+            <span class="brand-main">SUKA MOTO</span>
+            <span class="brand-sub">Invitation</span>
+          </a>
+        </div>
+        <a href="/dashboard" class="back-link">← Kembali ke dashboard</a>
+        <div class="auth-card">
+          <h2>Pembayaran</h2>
+          {{ if .Order }}
+          <p class="auth-alt">Kode: <strong>{{ .Order.Code }}</strong></p>
+          <p class="auth-alt">{{ .Order.TemplateName }} · {{ .Order.PackageName }}</p>
+          <span class="tmpl-price">{{ .AmountLabel }}</span>
+          <p class="auth-alt" style="margin-top:12px;">{{ .BankInfo }}</p>
+          <p class="auth-alt">{{ .QRISHint }}</p>
+          {{ end }}
+          {{ if .Error }}<p class="auth-error">{{ .Error }}</p>{{ end }}
+          {{ if .Payment }}
+          <p class="auth-alt" style="color:#34d399;margin-top:12px;">Bukti sudah dikirim ({{ .Payment.Status }}). Menunggu verifikasi admin.</p>
+          {{ end }}
+          {{ if .Order }}
+          {{ if or (eq .Order.Status "pending_payment") (eq .Order.Status "payment_submitted") }}
+          <form method="POST" action="/payment" enctype="multipart/form-data" style="margin-top:16px;">
+            <input type="hidden" name="order_code" value="{{ .Order.Code }}" />
+            <label>Nama pengirim
+              <input type="text" name="sender_name" required maxlength="100" />
+            </label>
+            <label>Metode
+              <select name="payment_method" required>
+                <option value="bank_transfer">Transfer Bank</option>
+                <option value="qris">QRIS</option>
+              </select>
+            </label>
+            <label>Tanggal bayar
+              <input type="date" name="payment_date" />
+            </label>
+            <label>Bukti (JPG/PNG/WEBP)
+              <input type="file" name="proof" accept="image/jpeg,image/png,image/webp" required />
+            </label>
+            <button type="submit" class="auth-btn">Kirim Bukti Pembayaran</button>
+          </form>
+          {{ end }}
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

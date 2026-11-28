@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.Title}} | SUKA MOTO</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="content-wrap">
+        <div class="navbar">
+          <a href="/" class="brand-group">
+            <span class="brand-main">SUKA MOTO</span>
+            <span class="brand-sub">Invitation</span>
+          </a>
+        </div>
+        <div class="auth-card">
+          <h2>Halo, {{.User.FullName}}</h2>
+          <p class="auth-alt">Kelola pesanan dan undangan digitalmu di sini.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;">
+            <a class="preview-btn" href="/templates?package_id=1">Buat Undangan</a>
+            <a class="preview-btn" href="/invitations">Undangan Saya</a>
+          </div>
+          <h3 style="margin:18px 0 10px;font-size:15px;color:#fbbf24;">Pesanan Saya</h3>
+          {{ if .Orders }}
+          <div class="order-list">
+            {{ range .Orders }}
+            <div class="order-item">
+              <strong>{{ .TemplateName }}</strong>
+              <span class="tmpl-dur">{{ .PackageName }} · {{ .Code }}</span>
+              <span class="tmpl-price">{{ .AmountFormatted }}</span>
+              <span class="tmpl-dur">{{ .StatusLabel }}</span>
+              {{ if eq .Status "pending_payment" }}
+              <a class="preview-btn" href="/payment?order={{ .Code }}">Bayar Sekarang</a>
+              {{ else if eq .Status "payment_submitted" }}
+              <a class="preview-btn" href="/payment?order={{ .Code }}">Lihat Status</a>
+              {{ end }}
+            </div>
+            {{ end }}
+          </div>
+          {{ else }}
+          <p class="auth-alt">Belum ada pesanan. Pilih template Silver untuk memulai.</p>
+          {{ end }}
+          <form method="POST" action="/logout" style="margin-top:20px;"><button type="submit" class="auth-btn">Keluar</button></form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
